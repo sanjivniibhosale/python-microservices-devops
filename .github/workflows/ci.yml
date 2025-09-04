@@ -1,0 +1,26 @@
+name: CI Pipeline
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install flask requests psycopg2-binary
+
+      - name: Build Docker images
+        run: docker-compose -f docker-compose.local.yml build
+
+      - name: Run Tests
+        run: echo "Run your unit tests here"
