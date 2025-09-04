@@ -11,6 +11,7 @@ services:
 
   backend:
     build: ./backend
+    image: sanjivniibhosale/backend:latest
     ports:
       - "5000:5000"
     environment:
@@ -20,6 +21,7 @@ services:
 
   frontend:
     build: ./frontend
+    image: sanjivniibhosale/frontend:latest
     ports:
       - "3000:3000"
     depends_on:
@@ -27,5 +29,6 @@ services:
 
   logger:
     build: ./logger
+    image: sanjivniibhosale/logger:latest
     ports:
       - "4000:4000"
