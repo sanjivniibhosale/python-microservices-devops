@@ -26,10 +26,11 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build Docker images
-        run: docker-compose -f docker-compose.local.yml build
+  run: docker compose -f docker-compose.local.yml build
 
-      - name: Push Docker images
-        run: docker-compose -f docker-compose.local.yml push
+- name: Push Docker images
+  run: docker compose -f docker-compose.local.yml push
+
 
       - name: Run Tests
         run: echo "Run your unit tests here"
